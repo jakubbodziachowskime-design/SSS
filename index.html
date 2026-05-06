@@ -236,19 +236,88 @@ function login() {
 
 function goToWhitePage() {
     document.body.innerHTML = `
-    <div style="
-        width:100vw;
-        height:100vh;
-        background:white;
+    <style>
+    body {
+        margin:0;
+        font-family: Arial;
+        background: radial-gradient(circle at 30% 20%, #1a1a1a, #000);
+        color:white;
+        overflow:hidden;
+    }
+
+    .line {
+        position: absolute;
+        width: 2px;
+        height: 200px;
+        background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6), transparent);
+        animation: moveLine 8s linear infinite;
+    }
+
+    @keyframes moveLine {
+        0% { transform: translateY(100vh); opacity:0; }
+        20% { opacity:1 }
+        100% { transform: translateY(-200px); opacity:0 }
+    }
+
+    .panel {
+        position:absolute;
+        top:40px;
+        left:40px;
+        width:400px;
+        padding:25px;
+        background: rgba(255,255,255,0.05);
+        border-radius:20px;
+        backdrop-filter: blur(15px);
+        border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .title {
+        font-size:26px;
+        font-weight:bold;
+        margin-bottom:15px;
+    }
+
+    .desc {
+        font-size:14px;
+        color:#ccc;
+        margin-bottom:20px;
+        line-height:1.5;
+    }
+
+    .tags {
         display:flex;
-        justify-content:center;
-        align-items:center;
-        font-family:Arial;
-        color:black;
-        font-size:24px;
-    ">
-        Zalogowano / Logged in
-    </div>`;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .tag {
+        padding:8px 12px;
+        background: rgba(255,255,255,0.08);
+        border-radius:12px;
+        font-size:12px;
+        border:1px solid rgba(255,255,255,0.15);
+    }
+    </style>
+
+    <div class="line" style="left:20%"></div>
+    <div class="line" style="left:60%; animation-delay:3s"></div>
+
+    <div class="panel">
+        <div class="title">Gra Multiplayer</div>
+        <div class="desc">
+        Ty i Twoi przyjaciele łączycie siły, aby wspólnie przejść przez niebezpieczną planszówkę pełną zagrożeń, losowych zdarzeń i ukrytych pułapek. 
+        Każdy ruch może przybliżyć Was do zwycięstwa… albo całkowicie zniszczyć plan. 
+        Nagrodą za przejście jest tajemniczy skarb — jego zawartość poznacie tylko wtedy, jeśli przetrwacie do końca.
+        </div>
+
+        <div class="tags">
+            <div class="tag">1–32 graczy</div>
+            <div class="tag">Gra wieloosobowa</div>
+            <div class="tag">Bitwa o skarb</div>
+            <div class="tag">RNG / losowość</div>
+        </div>
+    </div>
+    `;
 }
 
 function showMessage(text, type) {
